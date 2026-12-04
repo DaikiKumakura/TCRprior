@@ -1,0 +1,6 @@
+query_id,junction_aa,chain,v_gene,hla,label
+Q1,CASSYNTHAAAF,TRB,TRBV7-9*01,HLA-A*02:01,synthetic shared chain
+Q2,CASSYNTHDDDF,TRB,TRBV5-1*01,HLA-A*02:01,synthetic private chain
+Q3,CASSYNTHWWWF,TRB,TRBV28*01,HLA-A*02:01,synthetic ubiquitous chain
+Q4,CASSYNTHKKKF,TRB,TRBV19*01,HLA-A*02:01,synthetic absent chain
+Q5,CAVSYNTHGGGW,TRA,TRAV12-2*01,,synthetic alpha chain

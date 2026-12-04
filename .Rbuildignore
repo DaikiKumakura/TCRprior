@@ -1,0 +1,8 @@
+^refdata$
+^tools$
+^docs$
+^data-raw$
+^MEMO\.md$
+^\.gitignore$
+^.*\.Rproj$
+^\.Rproj\.user$
