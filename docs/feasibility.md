@@ -190,9 +190,11 @@ and the median is K = 30 (30/666 ≈ 4.5%).
 - **TCR2HLA** (PLOS Comput Biol 2025) infers HLA genotype from a TCRβ repertoire —
   the opposite direction to this package's HLA-stratified lookup.
 - **tcrdist3** is Python and distance/metaclonotype oriented.
-- No tool was found that returns donor-level detection frequency with an explicit
-  denominator and HLA stratification from a candidate CSV. CRAN and Bioconductor
-  were **not** searched directly; this is **unresolved**.
+- ~~No tool was found that returns donor-level detection frequency with an
+  explicit denominator and HLA stratification from a candidate CSV. CRAN and
+  Bioconductor were **not** searched directly; this is **unresolved**.~~
+  **SEARCHED 2026-12-04 — see §22. The novelty claim above was too strong and
+  is withdrawn.**
 
 ## 8. Unresolved items
 
@@ -214,7 +216,9 @@ and the median is K = 30 (30/666 ≈ 4.5%).
    is two tumour types and n = 119, and scV(D)J input was not tested.
 4. **Jackson et al. data availability** — the paper is confirmed to exist but no
    usable accession has been verified; the package has no dependency on it.
-5. **Package name availability** on CRAN/Bioconductor/GitHub — not checked.
+5. ~~**Package name availability** on CRAN/Bioconductor/GitHub — not checked.~~
+   **PARTLY RESOLVED 2026-12-04 — see §22.** `TCRprior` is unused across 25,921
+   CRAN and 2,540 Bioconductor packages. GitHub was not checked.
 6. **User validation** with 3–5 intended researchers — not started.
 
 ## 9. Required specification changes
@@ -1026,3 +1030,80 @@ to 0.106. **Immaterial, but checked rather than assumed**, and the row-level
 convention is now stated in the audit script instead of being implicit.
 
 No junction carries both labels, which would have been a genuine problem.
+
+## 22. CRAN and Bioconductor, searched directly (resolves §7 and §8 item 5)
+
+§7 closed with "No tool was found that returns donor-level detection frequency
+with an explicit denominator and HLA stratification from a candidate CSV", and
+admitted in the same breath that the two registries where such a tool would
+live had never been searched. `tools/survey_registries.R` now searches them
+against their own indexes — `tools::CRAN_package_db()`, which includes every
+Description, and Bioconductor's release `VIEWS` — rather than against a web
+search, which can miss a package that a registry cannot. Output:
+`docs/registry_survey.md`.
+
+Scanned 2026-12-04: **25,921 CRAN packages and 2,540 Bioconductor packages.**
+13 CRAN and 16 Bioconductor packages describe themselves in terms of TCR,
+CDR3, AIRR or immune repertoire. The name `TCRprior` is unused in both
+registries, which answers §8 item 5 for CRAN and Bioconductor; GitHub was not
+checked.
+
+### 22.1 The novelty claim in §7 was too strong and is withdrawn
+
+Three near neighbours were read rather than judged from their titles, and two
+of them overlap materially. Facts below are from each package's own manual
+pages, fetched 2026-12-04.
+
+**`immunarch` 0.11.0 (CRAN)** exports a substantial public-repertoire
+machinery: `pubRep`, `pubRepStatistics`, `public_matrix`, `make_public_filter`,
+`vdj_public`, and `annotate_public`. `annotate_public` adds per-receptor
+publicness metrics including `imd_public_incidence` and
+`imd_public_incidence_prop`, **and per-stratum versions of the same metrics**
+when `imd_strata_id` is present. So "incidence across repertoires, with
+strata" is existing, published functionality, not something this package
+introduces.
+
+`immunarch` also exports `annotate_with_database`, which joins an external
+sequence database such as VDJdb and adds a label column. **That is the same
+mechanism as this package's curated antigen leg.**
+
+**`immReferent` (Bioconductor)** serves germline reference sequences from IMGT,
+IPD-IMGT/HLA and OGRDB. Reference *gene* data, not donor occurrence — distinct.
+
+**`ClustIRR`** clusters receptors by CDR similarity and models differential
+community occupancy between repertoires; **`powerTCR`** models the clone-size
+distribution. Both distinct.
+
+### 22.2 What is left that is actually distinct
+
+Narrower than §7 implied, and the statistics are not the distinct part:
+
+1. **A shipped external donor panel with an explicit eligible-donor
+   denominator.** `annotate_public` computes incidence over *the user's own*
+   aggregated repertoires; it needs the repertoires in hand. The task here is
+   screening a candidate list of 10–200 chains against someone else's 666
+   donors, which requires the reference itself, its donor count, and its
+   eligibility rules to travel with the result.
+2. **A declared `coverage_mode` that forbids absence from becoming zero.** A
+   join returns no row for a miss. Nothing in the neighbours distinguishes "0
+   of 666 donors" from "below this index's K >= 2 threshold", which is the
+   distinction §9 exists for.
+3. **Refusal semantics on the curated side.** `annotate_with_database` adds one
+   `label_col` by a join. The leg here reports every matching record, flags
+   mutually exclusive annotations instead of choosing one, separates tumour
+   from non-tumour, and asserts no specificity — because §16.3 measured why
+   choosing one label would be fabrication.
+
+Point 1 is a packaging and provenance difference, points 2 and 3 are semantic.
+None of the three is a new statistic. Any future claim of novelty must be
+stated at this resolution.
+
+### 22.3 What this search still does not establish
+
+A keyword scan of titles and descriptions shows which packages describe
+themselves in these terms. It cannot show that no package performs the function
+under other wording, and it says nothing about quality or maintenance. Only
+three candidates were read in full; the other 26 were judged from their titles
+and could still overlap. Python tools, which is where much of this field lives,
+are outside both registries and were not scanned here (§7 covers tcrdist3 and
+Public.Match).

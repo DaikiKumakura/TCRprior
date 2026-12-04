@@ -195,7 +195,7 @@ unfinished work.
 | `install_reference()` / a published reference artifact | **blocked** — same rights obstacle; the function errors by design | §19 |
 | Specificity of the flag for non-tumour-reactive receptors | **blocked** — Fisher p = 0.657 at power 0.108 on 67 vs 6 chains, so the test was uninformative rather than negative; 82 reactive chains per group would be needed, and the one known adequate source (Lowery et al. 2022) has supplements the publisher returns 403 for | §12–§14 |
 | Coverage adequacy on independent input | **measured, floor not met** — 47.90% against a 50% floor fixed before the run | §20 |
-| Comparison against existing tools | deferred — CRAN and Bioconductor were never searched directly | §7 |
+| Comparison against existing tools | **partly done** — both registries searched (25,921 CRAN + 2,540 Bioconductor packages); three near neighbours read. `immunarch` already computes per-stratum publicness and annotates against external databases, so the earlier novelty claim was withdrawn; 26 further candidates were judged only by title, and Python tools are outside both registries | §22 |
 | User task validation with intended researchers | deferred — not started | §8 item 6 |
 | Prioritize-direction output for tumour-antigen hits | deferred — out of scope for 0.1 by decision, not by obstacle | MEMO rev 0.4 item 5 |
 | Coverage on scV(D)J input | deferred — not tested; the independent measurement used bulk TCRbeta | §20 |
@@ -216,6 +216,12 @@ Quantities rather than statuses, all reproducible from `docs/feasibility.md`:
 
 - the DeWitt index holds 11,053,785 chains over 666 donors, K from 2 to 640,
   and 50.69% of its rows sit at K = 2
+- what is distinct here is **not** the statistic: `immunarch::annotate_public()`
+  already reports publicness incidence with per-stratum variants. What this
+  package adds is a shipped external donor panel whose denominator and
+  eligibility rules travel with the answer, a declared `coverage_mode` that
+  refuses to turn absence into a zero, and a curated leg that reports every
+  conflicting record instead of joining one label (§22)
 - coverage of the most favourable public query set: 45.14% at junction identity,
   34.31% at junction + V-family. The 45.14% was measured twice, by a standalone
   Python script and by this package's own query path, and agrees to the digit
