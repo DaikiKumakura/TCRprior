@@ -963,3 +963,66 @@ cannot pass silently again.
 One reporting hazard remains and is documented rather than changed: at the
 default identity the result table shows a parsed `v_family` next to a `K` that
 ignored it. The identity actually used is recorded in `result$arguments`.
+
+## 21. Numeric audit of the documents
+
+### 21.1 Why
+
+Five numeric slips had occurred, every one of them when a figure produced
+during a long working session was later transcribed by hand: the
+Clopper-Pearson test constant (wrong twice), the index size in README
+(11,053,786 for 11,053,785), an ingest probe that asserted equality where a
+range was correct, a coverage measure that silently repeated another because
+`identity = "v_family"` was not passed, and the Fisher p reported as 0.406 in
+five places when it is 0.657. That is a pattern. Since the documents are this
+project's whole value, their numbers must be re-derivable on demand rather
+than trusted.
+
+### 21.2 Design
+
+`tools/audit_claims.R` recomputes each load-bearing figure from the local
+artifacts and makes **two** independent assertions per claim:
+
+1. the expected literal actually occurs in the named document — so a figure
+   mistyped into the audit script is caught, not propagated; and
+2. the value recomputed from the artifact renders to that same literal.
+
+A check passes only when the script, the document and the data all agree. A
+script holding a hand-copied expected value would reproduce exactly the
+transcription risk it exists to catch.
+
+### 21.3 Result: 37 claims audited, 0 documentation errors
+
+The first run reported six disagreements. **All six were defects in the audit
+script, not in the documents**, which is worth recording because the obvious
+next move — "correct the docs to match the audit" — would have introduced five
+errors into text that was right:
+
+| Reported disagreement | Actual cause |
+|---|---|
+| typing coverage max 641 vs 630 | the documented range spans *all* strata; the 173 HLA patterns alone are 472–630 and the CMV group is 641. The script filtered to HLA. |
+| non-reactive flagged 24 vs 23 | §13's denominators of 67 and 6 count **rows**; the script deduplicated junctions. |
+| query set 3,272 vs 3,311 | the file has 3,311 rows and **3,272 distinct junctions**; the documented figure is the distinct count, which is the correct denominator for a rate. |
+| coverage 45.14% vs 45.15% | follows from the row above. |
+| `0.02951305` vs `0.03621669` | the documented constant is the **one-sided** bound for an observed zero; `clopper_pearson(0, 100)` returns the two-sided upper limit, a different quantity. |
+| `39.3` absent from the document | the document says "about 39%". The script's literal was more precise than the claim. |
+
+After those fixes: **37 claims, 0 disagreements.**
+
+This establishes that every figure recomputable from the local artifacts agrees
+with them. It does not establish that all 422 distinct numbers in these
+documents are correct, and the script names what it cannot reach: wall-clock
+timings, remote archive sizes, the Scheper reactive-fraction cross-check
+against the publication, and every quoted licence sentence (§17, §19).
+
+### 21.4 One substantive finding
+
+Two of the 67 experimentally non-reactive rows carry a repeated junction
+(`CAWSVLGDEQFF`, `CAWETNNSPLHF`), so the 67 used as a denominator in §13 and
+§14 contains 65 distinct chains. The same junction twice is not two
+independent observations. Deduplicating gives 23/65 (35.4%) instead of 24/67
+(35.8%), moves Fisher two-sided p from 0.6571 to 0.6563 and power from 0.108
+to 0.106. **Immaterial, but checked rather than assumed**, and the row-level
+convention is now stated in the audit script instead of being implicit.
+
+No junction carries both labels, which would have been a genuine problem.

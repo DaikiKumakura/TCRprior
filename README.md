@@ -200,6 +200,12 @@ unfinished work.
 | Prioritize-direction output for tumour-antigen hits | deferred — out of scope for 0.1 by decision, not by obstacle | MEMO rev 0.4 item 5 |
 | Coverage on scV(D)J input | deferred — not tested; the independent measurement used bulk TCRbeta | §20 |
 
+Every figure in this README and in `docs/feasibility.md` that can be
+recomputed from the local artifacts is checked against them by
+`Rscript tools/audit_claims.R`: 37 claims, 0 disagreements. It reports what it
+cannot reach — wall-clock timings, remote archive sizes, and quoted licence
+text (§21).
+
 **Leaving developer preview requires both** the coverage floor to be met on an
 independent set **and** specificity to be established. Neither alone suffices,
 and no coverage figure can discharge the second (MEMO rev 0.6).
