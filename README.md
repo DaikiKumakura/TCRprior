@@ -176,32 +176,56 @@ script in this repository downloads from it (`docs/feasibility.md` §19). Until
 that changes, `not_in_index` with `n_detected = NA` is the only honest answer
 this package can give for a chain it does not find.
 
-## What has and has not been established
+## Status
 
-Measured, reproducible from `docs/feasibility.md`:
+Four states, one row per capability. **Every row names the section of
+`docs/feasibility.md` that justifies it**: a status may not be changed without
+changing its evidence. `blocked` means an identified external obstacle, not
+unfinished work.
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Donor detection frequency `K/N` with an exact binomial interval, junction identity | complete | §15 |
+| V-family identity queries (`identity = "v_family"`) | complete | §20.3 |
+| `0` vs `NA` discipline: a filtered index never emits a zero | complete | §9, tests |
+| HLA and CMV strata as explicit positive/negative donor sets | complete | §15 |
+| Streaming build of an 11M-row reference with build-aborting invariants | complete | §15 |
+| Curated antigen evidence from a local IEDB export | **experimental** | §16, §18 |
+| Valid zeros (`coverage_mode = "complete_observed"`) | **blocked** — implemented and tested, but no cleared data source exists; the immuneACCESS terms grant personal research-only use and reserve all other rights | §19 |
+| `install_reference()` / a published reference artifact | **blocked** — same rights obstacle; the function errors by design | §19 |
+| Specificity of the flag for non-tumour-reactive receptors | **blocked** — Fisher p = 0.406 on 67 vs 6 chains; an adequately powered non-circular set needs Lowery et al. 2022, whose supplements the publisher returns 403 for | §12–§14 |
+| Coverage adequacy on independent input | **measured, floor not met** — 47.90% against a 50% floor fixed before the run | §20 |
+| Comparison against existing tools | deferred — CRAN and Bioconductor were never searched directly | §7 |
+| User task validation with intended researchers | deferred — not started | §8 item 6 |
+| Prioritize-direction output for tumour-antigen hits | deferred — out of scope for 0.1 by decision, not by obstacle | MEMO rev 0.4 item 5 |
+| Coverage on scV(D)J input | deferred — not tested; the independent measurement used bulk TCRbeta | §20 |
+
+**Leaving developer preview requires both** the coverage floor to be met on an
+independent set **and** specificity to be established. Neither alone suffices,
+and no coverage figure can discharge the second (MEMO rev 0.6).
+
+### Measured numbers
+
+Quantities rather than statuses, all reproducible from `docs/feasibility.md`:
 
 - the DeWitt index holds 11,053,785 chains over 666 donors, K from 2 to 640,
   and 50.69% of its rows sit at K = 2
 - coverage of the most favourable public query set: 45.14% at junction identity,
   34.31% at junction + V-family. The 45.14% was measured twice, by a standalone
   Python script and by this package's own query path, and agrees to the digit
-- coverage of an **independent** candidate set — 119 TIL-derived chains from
-  Scheper et al. 2019, independent of both the reference and IEDB: 47.9%
-  (95% CI 38.7-57.3%) at junction identity, 36.1% at junction + V-family.
-  Measured against a floor of 50% fixed before the run, which it did **not**
-  meet; the interval straddles the floor, so n = 119 settles nothing beyond
-  these chains (§20)
-- of the 57 covered chains, 5 sit at K = 2 and 42 at K >= 10 (median K = 30),
+- coverage of an independent set of 119 TIL-derived chains (Scheper et al. 2019,
+  independent of both the reference and IEDB): 47.9% (95% CI 38.7-57.3%) at
+  junction identity, 36.1% at junction + V-family. The interval straddles the
+  50% floor, so n = 119 settles nothing beyond these chains
+- of those 57 covered chains, 5 sit at K = 2 and 42 at K >= 10 (median K = 30),
   so the chains this reference can answer for are mostly strongly public
-- on 67 experimentally non-tumour-reactive chains from Scheper et al. 2019, the
-  K >= 10 flag fired on 36%
+- on 67 experimentally non-tumour-reactive chains from the same study, the
+  K >= 10 flag fired on 36%; on the 6 reactive chains, on 17%
 - the reference builds in 840 s and answers 3,272 candidates in 45 s on a
   laptop; peak build memory is set by the chunk size, not by the 11M rows
 
-Not established: that the flag is **specific** to non-reactive receptors
-(Fisher p = 0.406 on 67 versus 6 labelled chains). Until that is settled with an
-adequately powered, non-circular labelled set, no output or document here says
-"bystander".
+No output or document here says "bystander", and none will until the
+specificity row above stops saying `blocked`.
 
 Research use only. Commonness is not proof of irrelevance, and rarity is not
 proof of specificity.
