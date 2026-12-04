@@ -193,7 +193,7 @@ unfinished work.
 | Curated antigen evidence from a local IEDB export | **experimental** | §16, §18 |
 | Valid zeros (`coverage_mode = "complete_observed"`) | **blocked** — implemented and tested, but no cleared data source exists; the immuneACCESS terms grant personal research-only use and reserve all other rights | §19 |
 | `install_reference()` / a published reference artifact | **blocked** — same rights obstacle; the function errors by design | §19 |
-| Specificity of the flag for non-tumour-reactive receptors | **blocked** — Fisher p = 0.406 on 67 vs 6 chains; an adequately powered non-circular set needs Lowery et al. 2022, whose supplements the publisher returns 403 for | §12–§14 |
+| Specificity of the flag for non-tumour-reactive receptors | **blocked** — Fisher p = 0.657 at power 0.108 on 67 vs 6 chains, so the test was uninformative rather than negative; 82 reactive chains per group would be needed, and the one known adequate source (Lowery et al. 2022) has supplements the publisher returns 403 for | §12–§14 |
 | Coverage adequacy on independent input | **measured, floor not met** — 47.90% against a 50% floor fixed before the run | §20 |
 | Comparison against existing tools | deferred — CRAN and Bioconductor were never searched directly | §7 |
 | User task validation with intended researchers | deferred — not started | §8 item 6 |
@@ -220,7 +220,9 @@ Quantities rather than statuses, all reproducible from `docs/feasibility.md`:
 - of those 57 covered chains, 5 sit at K = 2 and 42 at K >= 10 (median K = 30),
   so the chains this reference can answer for are mostly strongly public
 - on 67 experimentally non-tumour-reactive chains from the same study, the
-  K >= 10 flag fired on 36%; on the 6 reactive chains, on 17%
+  K >= 10 flag fired on 36%; on the 6 reactive chains, on 17%. Fisher two-sided
+  p = 0.657 at power 0.108 — uninformative, not negative; 82 chains per group
+  would be needed to detect that gap (`tools/specificity_power.R`)
 - the reference builds in 840 s and answers 3,272 candidates in 45 s on a
   laptop; peak build memory is set by the chunk size, not by the 11M rows
 

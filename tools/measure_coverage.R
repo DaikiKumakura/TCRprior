@@ -32,8 +32,12 @@
 #
 # GATE  (Q16 = floor only; Q17 = 50%)
 #   There is NO promotion threshold. Coverage is necessary but not sufficient:
-#   the blocking unknown is whether the flag is SPECIFIC (Fisher p = 0.406,
-#   §14), and a coverage number may never promote an unvalidated claim.
+#   the blocking unknown is whether the flag is SPECIFIC (§14), and a coverage
+#   number may never promote an unvalidated claim. [Corrected after this
+#   registration was fixed: the Fisher p quoted here was 0.406, which was
+#   wrong; it is 0.657 at power 0.108. The registered criterion is the 50%
+#   floor below and is unaffected - only a quoted figure changed. See
+#   tools/specificity_power.R.]
 #
 #   DISQUALIFYING FLOOR: primary coverage < 50% of the 119 chains.
 #   The floor is grounded in claims accuracy, not utility. README says the
@@ -165,7 +169,8 @@ if (prim$p < FLOOR) {
       "not_in_index presented as the default response.\n", sep = "")
 } else {
   cat("RESULT: floor met. This promises nothing: it does not leave developer\n",
-      "preview, because specificity remains unestablished (Fisher p = 0.406).\n",
+      "preview, because specificity remains unestablished (Fisher p = 0.657\n",
+      "at power 0.108: uninformative, not negative).\n",
       sep = "")
 }
 if (prim$ci[[1]] < FLOOR && prim$ci[[2]] > FLOOR) {

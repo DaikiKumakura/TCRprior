@@ -32,7 +32,7 @@ document.
    favourable public query set was 45.14% (junction-only) and 34.31%
    (junction + V-family).
 6. **No bystander claim.** The flag's specificity for non-tumour-reactive receptors
-   is **not** established (`docs/feasibility.md` §14: Fisher p = 0.406 on 67 vs 6
+   is **not** established (`docs/feasibility.md` §14: Fisher p = 0.657 on 67 vs 6
    experimentally labelled chains). User-facing text and output columns state
    "detected in K of N healthy donors" and never "bystander".
 

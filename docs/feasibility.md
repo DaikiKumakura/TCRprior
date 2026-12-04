@@ -352,10 +352,30 @@ strongly are present in 38-83% of 666 healthy donors — information a user cann
 get from the existing tools reviewed in §7.
 
 **Not established:** that the flag is *specific* to bystanders. Non-reactive 36%
-versus reactive 17% gives Fisher two-sided **p = 0.406**; 0/6 reactive at K >= 50
+versus reactive 17% gives Fisher two-sided **p = 0.657**; 0/6 reactive at K >= 50
 has a one-sided 95% upper bound of about 39%. With 6 reactive chains the
 comparison is underpowered, and that comparison was the original acceptance
-criterion. It was deliberately abandoned on power grounds in favour of the floor
+criterion.
+
+**Correction, 2026-12-04.** `p = 0.406` appeared in five places across
+`docs/feasibility.md`, `README.md` and `MEMO.md`. That figure is not
+reproducible from the counts in §13 and was wrong. The
+correct two-sided value is **0.657** (one-sided greater, 0.324), confirmed by
+`stats::fisher.test` and by an independent exact hypergeometric sum that agree
+to 1e-6; `tools/specificity_power.R` recomputes both so the number is never
+quoted from memory again. The correction makes the position **weaker**, not
+stronger: 0.657 is less evidence of a difference than 0.406 suggested. The
+`39%` bound in the same sentence was checked and is correct.
+
+**How underpowered: power = 0.108.** At the observed rates the comparison had
+roughly a 1-in-9 chance of reaching significance even if that difference is
+real. So `p = 0.657` means *uninformative*, not *no difference*, and must never
+be read or cited as evidence that the flag is non-specific. Detecting 36% vs
+17% at 80% power needs **82 chains per group** (109 at 90% power); a true
+reactive rate of 10% would need 41, and 5% would need 26. Scheper supplies 6
+reactive chains, so no reanalysis of this set can settle the question — a
+different labelled source is required (§12 lists what was and was not
+obtainable). It was deliberately abandoned on power grounds in favour of the floor
 test above, so the reduced criterion passed while the original one remains open.
 
 **Confounded:** all four patients are ovarian or colorectal; Scheper reports much
@@ -541,7 +561,8 @@ independent set, as registered.
 
 The 0 of 6 on functionally reactive chains points the right way, but n = 6
 cannot establish that the flag spares true positives. This is the same power
-limit as §14's Fisher p = 0.406 and is not repaired by this measurement.
+limit as §14's Fisher p = 0.657 (power 0.108) and is not repaired by this
+measurement.
 
 ### 16.3 The result also argues against ever asserting specificity
 
@@ -873,7 +894,8 @@ the pre-registration in its header.
 Two choices are worth recording with their reasons.
 
 **Floor only.** Coverage is necessary but not sufficient. The blocking unknown
-is whether the flag is *specific* (§14, Fisher p = 0.406); a coverage number may
+is whether the flag is *specific* (§14, Fisher p = 0.657, power 0.108); a
+coverage number may
 never promote an unvalidated claim. A promotion threshold would have let a
 descriptive statistic discharge a gate it cannot speak to. MEMO revision 0.2
 item 5 says 0.1 stays a developer preview "until an unbiased coverage estimate
