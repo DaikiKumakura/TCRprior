@@ -387,8 +387,13 @@ higher reactivity in melanoma (0.60 for Mel083), whose sequences are unavailable
 Flag rates may differ by tumour type.
 
 **To establish specificity** an adequately powered, non-circular labelled set is
-needed. Lowery et al. is the identified candidate and is currently blocked at the
-publisher. Until then no claim of bystander specificity may appear in any
+needed. Lowery et al. was the identified candidate and is blocked at the
+publisher; **§23 records a search that found and retrieved an adequate
+alternative** (Caushi et al. 2021: 72 reactive, 85 virus-specific, power 0.78).
+That removes the data obstacle only. No acceptance criterion is registered, no
+measurement has been run, and the confounds in §23.6 apply.
+
+Until a result exists, no claim of bystander specificity may appear in any
 user-facing text; the output must remain "detected in K of 666 healthy donors",
 never "bystander".
 
@@ -1107,3 +1112,162 @@ three candidates were read in full; the other 26 were judged from their titles
 and could still overlap. Python tools, which is where much of this field lives,
 are outside both registries and were not scanned here (§7 covers tcrdist3 and
 Public.Match).
+
+## 23. A labelled source that could settle specificity (§14 unblocked, not resolved)
+
+§14 established that specificity cannot be settled from the Scheper set at any
+level of analytical care: 6 reactive chains give power 0.108, and 82 per group
+are needed at the observed gap. §12 recorded that the one previously known
+adequate source (Lowery et al. 2022) has supplements the publisher returns 403
+for. This section records a systematic search for an alternative, and what it
+found. **No measurement has been run. Specificity remains unestablished.**
+
+### 23.1 Route in
+
+A search for experimentally labelled tumour-reactivity datasets surfaced
+**TRACE** (Monteiro et al., *Tumor reactivity assessment using clonal
+expression reveals tumor reactive CD8+ T cell heterogeneity across solid
+tumors*, Front Immunol 2026;17:1815974, CC BY, KSQ Therapeutics). It is a
+**different paper** from the Frontiers 2026 ccRCC study §12 rejected as
+circular; that was verified before relying on it.
+
+TRACE's own compilation is **not usable here**, and the reason is the §12
+hazard exactly:
+
+| TRACE class | clones | label provenance | usable for us |
+|---|---|---|---|
+| TRT (reactive) | 274 | original authors' assays | yes |
+| non-TRT, experimentally validated | 240 | original authors' assays | yes |
+| non-TRT, VDJdb-matched | 2,270 | **database matching** | **no — circular** |
+| non-TRT, PBMC-assumed | 13,681 | assumed healthy | no |
+
+This package's flag *is* a database/cohort lookup, so 15,951 of TRACE's 16,191
+negatives would make an evaluation self-confirming. TRACE's value was as an
+index: it names the six source studies and their per-study counts, which let
+each **original** paper be checked directly. Going to the originals also avoids
+depending on TRACE's data-availability statement, which says only that data
+"can be found in the article/Supplementary Material"; its Zenodo deposit
+(10.5281/zenodo.19096905) covers only an in-house co-culture sample.
+
+### 23.2 Every source assessed, including the ones that failed
+
+The binding question is not whether labels exist but whether **CDR3β sequences**
+exist alongside them. §12 records the failure mode: TRTpred had labels and
+**zero** CDR3-like strings in all supplementary and source-data files.
+
+| source | exp. non-TRT | sequences obtainable? |
+|---|---|---|
+| Pétremand et al. 2025, Nat Biotechnol | 96 | **no** — this *is* TRTpred (confirmed via the Author Correction, doi 10.1038/s41587-024-02318-9); §12 already verified no CDR3 |
+| Oliveira et al. 2021, Nature 596:119 | 92 | **no** — verified here, see §23.3 |
+| Meng et al. 2023, Sci Transl Med | 52 | **unchecked** — no PMCID, not open access, AAAS (the publisher that returned 403 in §12) |
+| Lowery et al. 2022, Science | 45 TRT | **no** — the 403 recorded in §12 |
+| Hanada et al. 2022, Cancer Cell | 0 | negatives are VDJdb-matched only: circular |
+| **Caushi et al. 2021, Nature 596:126** | — | **yes**, see §23.4 |
+
+### 23.3 Oliveira 2021 carries no receptor sequences
+
+nature.com redirects automated fetches to `idp.nature.com`, and Europe PMC
+refuses the full text and supplementary files of PMC9187974 ("not open access
+one"). The supplements are nevertheless openly served by
+`static-content.springer.com`, as §12 found for Scheper. Three files exist
+(MOESM1.pdf 1.8 MB, MOESM2.pdf 4.8 MB, MOESM3.xlsx 956 KB). All 11 sheets of
+MOESM3 were scanned for CDR3-shaped strings and for TRBV/TRAV strings:
+
+* **0 CDR3 sequences.** The amino-acid strings present are **epitopes**:
+  neoantigen peptides (Supplementary Table 9, 684 rows), MAA peptides (Table
+  10), and cognate antigens of "deorphanized TCRs" (Table 11). Antigens, not
+  receptors.
+* The only TRBV/TRAV hits are **gene names inside differential-expression
+  lists** (Tables 4, 6, 8) — 2 cells each, not sequence data.
+* Table 3's title mentions "TCR clonotype information" but the sheet is a
+  20-row per-sample metrics summary.
+
+So Oliveira is the TRTpred failure repeated: 92 experimentally validated
+non-reactive clones whose sequences are not in the supplements.
+
+### 23.4 Caushi 2021 carries both, and the labels are assay-derived
+
+> Caushi JX et al. Transcriptional programs of neoantigen-specific TIL in
+> anti-PD-1-treated lung cancers. Nature 2021;596:126-132.
+> doi:10.1038/s41586-021-03752-4. Open access (PMC8338555).
+
+**Supplementary Table 8** (in MOESM8, openly served by
+`static-content.springer.com`) is titled "Antigen-specific TCR clonotypes
+identified by the MANAFEST and viraFEST assays" and carries, per clonotype: the
+CDR3β amino-acid sequence, the patient, the antigen class, the epitope, the
+antigen protein, and — in a **separate column** — any VDJdb match.
+
+| | rows | unique sequences |
+|---|---|---|
+| MANA (neoantigen-specific = tumour-reactive) | 72 | 72 |
+| Viral (Influenza) | 52 | — |
+| Viral (CMV, EBV, Influenza A) | 33 | — |
+| **viral total (non-tumour-reactive)** | **85** | **79** |
+
+8 patients. `tools/fetch_caushi_labels.py` reproduces this from the public URL
+and writes `refdata/caushi/caushi_labels.tsv`; the counts are asserted against
+the published 72/85 so a changed file is caught rather than absorbed.
+
+Two properties matter:
+
+1. **The labels come from functional assays** (MANAFEST, viraFEST) run by the
+   original authors, not from sequence matching. The VDJdb column is populated
+   for only 13 of 157 rows and is preserved in the output precisely so any
+   analysis can show it was not used for labelling. This is what makes the set
+   non-circular for a lookup-based flag.
+2. **The negative class has a known cause.** A viraFEST-confirmed
+   influenza-specific TIL is an experimentally identified bystander, which is
+   sharper than Scheper's negative class ("did not induce CD137 against
+   autologous tumour", i.e. not reactive for any reason).
+
+No sequence carries both a reactive and a non-reactive label. Six sequences
+appear on two rows each, both times under a *viral* annotation, so they agree
+on the binary label; rows (85) and unique sequences (79) therefore differ, and
+an analysis must state which denominator it used.
+
+### 23.5 Power now available
+
+Computed with `power.prop.test` at the gap observed in §13 (35.8% of
+non-reactive vs 16.7% of reactive chains flagged), two-sided alpha 0.05, using
+the geometric mean of the two group sizes as the equal-n approximation:
+
+| comparison | n | power |
+|---|---|---|
+| Scheper, §14 | 67 vs 6 | **0.108** |
+| Caushi, rows | 85 vs 72 | **0.783** |
+| Caushi, unique sequences | 79 vs 72 | **0.768** |
+
+At 80% power the set can detect a gap of about 19.5 points or more. So the
+arithmetic obstacle recorded in §14 is removed. **That is all it is.** The
+limitations below are not resolved by sample size.
+
+### 23.6 What a result on this set would and would not mean
+
+* **The negative class is virus-specific, not "bystander in general."** A
+  significant result would speak to virus-specific bystanders only. It would
+  say nothing about bystanders of unknown specificity, which is a large part of
+  what a user's candidate list contains.
+* **Confound, stated plainly: influenza-specific TCRs are known to be shared
+  across individuals.** A high flag rate on them is therefore partly expected
+  from publicness alone. That is the product's own asserted mechanism rather
+  than an artefact, but it means such a test measures whether the screen
+  separates virus-specific from neoantigen-specific chains — not whether
+  publicness is causally related to reactivity. Any write-up must say so.
+* **One tumour type.** All 8 patients have lung cancer; the Scheper set was
+  ovarian and colorectal. Neither is a sample of anything wider.
+* **No acceptance criterion has been registered.** §13 pre-registered the
+  *flag definition* (junction-only match, union K >= 10). It never registered
+  what would count as establishing specificity, and the original criterion was
+  abandoned as underpowered. Deciding that after seeing the numbers is the
+  failure this project has already made twice (§21): the wrong Fisher p, and
+  the identity argument that silently measured one quantity twice.
+* Per MEMO revision 0.6 item 1, a successful specificity result **alone** would
+  still not leave developer preview: the coverage floor (§20, 47.90%, not met)
+  is a separate and additional requirement.
+
+### 23.7 Status
+
+Unblocked, not resolved. The data are retrieved and reproducible; the
+measurement is not registered and has not been run. Meng et al. 2023 remains
+unchecked and would add 52 experimentally validated non-reactive clones if its
+supplements prove reachable.

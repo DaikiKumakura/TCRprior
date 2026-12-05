@@ -67,4 +67,8 @@ cat(sprintf("\n0 of %d reactive at K >= 50: one-sided 95%% upper bound %.1f%%\n"
             N_R, 100 * -expm1(log(0.05) / N_R)))
 cat("Scheper supplies 6 reactive chains, so this set cannot reach the n above\n",
     "however it is analysed. Settling specificity needs a different source.\n",
+    "docs/feasibility.md section 23 found one: Caushi et al. 2021 supplies 72\n",
+    "assay-confirmed reactive and 85 assay-confirmed virus-specific chains\n",
+    "(power 0.78), retrievable via tools/fetch_caushi_labels.py. No criterion\n",
+    "is registered and no measurement has been run on it.\n",
     sep = "")

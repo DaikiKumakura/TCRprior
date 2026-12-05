@@ -190,6 +190,34 @@ zb <- -expm1(log(0.05) / 6)
 check("0/6 one-sided 95% upper bound", zb, "39%",
       render = sprintf("%.0f%%", zb * 100))
 
+# §23: the labelled set that could settle specificity. Its counts come from
+# tools/fetch_caushi_labels.py, which asserts them against the published table;
+# re-derived here so §23's figures cannot drift from the file.
+cau_path <- "refdata/caushi/caushi_labels.tsv"
+if (file.exists(cau_path)) {
+  cau <- read.delim(cau_path, stringsAsFactors = FALSE)
+  nr <- sum(cau$label == "reactive")
+  nn <- sum(cau$label == "non_reactive")
+  check("caushi: reactive rows", nr, "72")
+  check("caushi: non-reactive rows", nn, "85")
+  check("caushi: unique sequences", length(unique(cau$junction_aa)), "151")
+  check("caushi: unique non-reactive",
+        length(unique(cau$junction_aa[cau$label == "non_reactive"])), "79")
+  check("caushi: patients", length(unique(cau$patient)), "8")
+  # Power uses the geometric mean of the group sizes as the equal-n
+  # approximation, which is what §23.5 states; p1/p2 are §13's observed rates.
+  pwc <- power.prop.test(n = sqrt(nr * nn), p1 = 24/67, p2 = 1/6,
+                         sig.level = 0.05)$power
+  check("caushi: power, rows", pwc, "0.783", render = sprintf("%.3f", pwc))
+  pwu <- power.prop.test(n = sqrt(72 * 79), p1 = 24/67, p2 = 1/6,
+                         sig.level = 0.05)$power
+  check("caushi: power, unique sequences", pwu, "0.768",
+        render = sprintf("%.3f", pwu))
+} else {
+  message("Caushi label set absent at ", cau_path,
+          "; section 23's counts not audited")
+}
+
 # ------------------------------------------------------------------ report
 out <- do.call(rbind, results)
 print(out, row.names = FALSE)
