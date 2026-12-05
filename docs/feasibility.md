@@ -1271,3 +1271,11 @@ Unblocked, not resolved. The data are retrieved and reproducible; the
 measurement is not registered and has not been run. Meng et al. 2023 remains
 unchecked and would add 52 experimentally validated non-reactive clones if its
 supplements prove reachable.
+
+The limits in §23.6 are **binding, not advisory**: they were written into the
+contract as `MEMO.md` revision 0.7 (§0f) before any measurement existed,
+specifically so that they cannot later read as discounting a result. In
+particular §0f item 1 clarifies that revision 0.6 item 1(b) requires
+specificity against a *named* negative class, so a result here could establish
+at most that the flag separates virus-specific from neoantigen-specific chains,
+and the ban on the word "bystander" in user-facing text survives it.

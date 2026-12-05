@@ -1,6 +1,6 @@
 # TCRprior — Claude Code implementation specification
 
-Version: draft 0.6 / 2026-12-04. Package name is provisional. M1 is implemented; this document remains the contract, and the package is a developer preview, not a validated scientific method. Read the whole document before editing. User-facing documentation and source code should be in English. Development reports may be in Japanese.
+Version: draft 0.7 / 2026-12-05. Package name is provisional. M1 is implemented; this document remains the contract, and the package is a developer preview, not a validated scientific method. Read the whole document before editing. User-facing documentation and source code should be in English. Development reports may be in Japanese.
 
 ## 0a. Revision 0.2 — binding changes from the M0 feasibility measurement
 
@@ -34,7 +34,9 @@ document.
 6. **No bystander claim.** The flag's specificity for non-tumour-reactive receptors
    is **not** established (`docs/feasibility.md` §14: Fisher p = 0.657 on 67 vs 6
    experimentally labelled chains). User-facing text and output columns state
-   "detected in K of N healthy donors" and never "bystander".
+   "detected in K of N healthy donors" and never "bystander". **This item is
+   not lifted by a result on the Caushi set** — see §0f item 1, which is the
+   binding scope limit on any specificity measurement.
 
 ## 0b. Revision 0.3 — binding changes from the M1 implementation
 
@@ -223,6 +225,67 @@ Start with `docs/feasibility.md`: identify reference data actually available and
    identical figures as two measures. Any script measuring at a non-default
    identity must pass it explicitly and must flag an exact agreement between
    two measures as a suspected defect rather than a coincidence.
+
+## 0f. Revision 0.7 — binding limits on what a specificity result may claim
+
+Written **before any specificity measurement exists**, and for that reason.
+`docs/feasibility.md` §23 records that the data obstacle in revision 0.6 item
+1(b) has been removed: Caushi et al. 2021 supplies 72 assay-confirmed
+tumour-reactive and 85 assay-confirmed virus-specific CDR3β chains, giving
+power 0.78 where the Scheper set gave 0.108. Nothing has been measured. The
+limits below are fixed now because after a significant number exists, adding
+them would read as discounting the result rather than as stating its scope —
+the same reason revision 0.6 item 3 forbids quietly reversing the coverage
+consequence.
+
+1. **Revision 0.6 item 1(b) requires specificity against a *named* negative
+   class, not "bystanders" in general.** As written, 1(b) asks only for "an
+   adequately powered, non-circular labelled set", and the Caushi set satisfies
+   that phrase literally — which is the same gameable-wording defect that
+   revision 0.6 item 1 was created to fix on the coverage side. Clarified: a
+   result on the Caushi set can establish at most that **the flag separates
+   virus-specific chains from neoantigen-specific chains**. The negative class
+   there is virus-specific by assay, not "not tumour-reactive for any reason",
+   and a user's candidate list is largely bystanders of unknown specificity.
+   Any statement of the form "the flag identifies bystanders" remains
+   unsupported by such a result, and **revision 0.2 item 6 is not lifted by
+   it**: user-facing text and output columns keep saying "detected in K of N
+   healthy donors" and never "bystander".
+
+2. **The publicness confound must be reported with any result, not only in
+   the feasibility document.** Influenza-specific receptors are known to be
+   shared between individuals. A high flag rate on them is therefore partly
+   expected from publicness alone. That is this product's own asserted
+   mechanism rather than an artefact, so the result is still worth having — but
+   it means the measurement cannot distinguish "the screen detects
+   non-reactivity" from "the screen detects public chains, and virus-specific
+   chains happen to be public". Wherever the result is stated, that limit is
+   stated with it.
+
+3. **The measurement is pre-registered before it is run.** Revision 0.6 item 3
+   already requires this of any later coverage measurement; it binds here
+   equally and for the stronger reason that no acceptance criterion for
+   specificity has ever been registered. Section 13 pre-registered the flag
+   *definition* (junction-only match, union K ≥ 10) and nothing about what
+   would count as success; the original criterion was abandoned as underpowered.
+   The registration must fix, before any number is seen: the hypothesis
+   direction, the test, the denominator (157 rows or 151 unique sequences —
+   they differ because six sequences appear twice, both times under a viral
+   annotation), and what result would count as failure. A criterion chosen
+   after the number is not a criterion.
+
+4. **Also binding: one tumour type.** All 8 Caushi patients have lung cancer,
+   where the Scheper set was ovarian and colorectal. Neither set is a sample of
+   anything wider, and §14's tumour-type confound is not resolved by the larger
+   n.
+
+5. **Do not re-search the sources already excluded.** `docs/feasibility.md`
+   §23.2 records, with evidence, that Pétremand et al. 2025 is the same paper
+   as TRTpred and carries no CDR3; that Oliveira et al. 2021 has zero CDR3 in
+   all eleven supplementary sheets; that Lowery et al. 2022 is blocked at the
+   publisher; and that Hanada et al. 2022 and TRACE's own 15,951 negatives are
+   VDJdb-matched and therefore circular for a lookup-based flag. Meng et al.
+   2023 is the only unchecked candidate.
 
 ## 1. Product definition and non-goals
 
