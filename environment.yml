@@ -30,3 +30,8 @@ dependencies:
   # Suggests, and the loader the tools/ scripts use
   - r-testthat
   - r-pkgload
+  # HTML Tidy, for `R CMD check --as-cran`'s HTML manual validation. Without it
+  # the check emits a NOTE that says nothing about this package, only that the
+  # validator was missing. The conda-forge package is named tidy-html5; there
+  # is no `tidy` or `html-tidy` package on that channel.
+  - tidy-html5
