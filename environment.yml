@@ -1,0 +1,32 @@
+# Development and analysis environment for TCRprior.
+#
+#   conda env create -f environment.yml
+#   conda run -n TCRprior Rscript tools/measure_specificity.R
+#
+# r-base is pinned to 4.5.3 for two reasons, both load-bearing:
+#
+#   1. It is the R that produced the recorded R CMD check result in
+#      ../TCRprior.Rcheck/00check.log and every measurement in
+#      docs/feasibility.md, so results stay comparable across re-runs.
+#   2. conda-forge has no r46 build of r-rsqlite, which is a hard Imports of
+#      this package. Pinning 4.6.x would force RSQLite to come from CRAN as a
+#      Windows binary built against a different R, which is the ABI-mismatch
+#      case for compiled packages. Checking the package on current R is a
+#      separate, still-open task; it is not done by weakening this pin.
+#
+# The package itself is not listed here. It is loaded from source in place
+# (pkgload::load_all) or installed from this working tree.
+
+name: TCRprior
+channels:
+  - conda-forge
+dependencies:
+  - r-base=4.5.3
+  # Imports
+  - r-dbi
+  - r-rsqlite
+  - r-jsonlite
+  - r-digest
+  # Suggests, and the loader the tools/ scripts use
+  - r-testthat
+  - r-pkgload

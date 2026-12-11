@@ -6,3 +6,4 @@
 ^\.gitignore$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^environment\.yml$

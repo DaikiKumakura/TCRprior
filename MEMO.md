@@ -238,6 +238,18 @@ them would read as discounting the result rather than as stating its scope —
 the same reason revision 0.6 item 3 forbids quietly reversing the coverage
 consequence.
 
+**Update 2026-12-11, and the sentence above is left standing deliberately.**
+"Nothing has been measured" was true when this revision was written, which is
+what makes the limits below pre-dated rather than retrofitted; rewriting it
+would destroy that evidence. A measurement has since been run and is recorded
+in `docs/feasibility.md` §24, with its reproduction and scope in §24.1. It
+found **no support**: the conditional effect was not in the hypothesised
+direction (deficit 1.9493, one-sided p = 0.8667). It is reproducible via
+`tools/measure_specificity.R` but is not a clean pre-registration of this
+comparison, because the original protocol file was not retained and the script
+was written after its figures were known. Item 3 below therefore still binds
+any future specificity measurement, and revision 0.6 item 1(b) is still unmet.
+
 1. **Revision 0.6 item 1(b) requires specificity against a *named* negative
    class, not "bystanders" in general.** As written, 1(b) asks only for "an
    adequately powered, non-circular labelled set", and the Caushi set satisfies

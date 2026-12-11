@@ -1279,3 +1279,83 @@ particular §0f item 1 clarifies that revision 0.6 item 1(b) requires
 specificity against a *named* negative class, so a result here could establish
 at most that the flag separates virus-specific from neoantigen-specific chains,
 and the ban on the word "bystander" in user-facing text survives it.
+
+## 24. Locked Caushi check and independent coverage replay (2026-12-10)
+
+Before lookup, the local protocol fixed junction-only identity, the observed
+flag threshold, handling of duplicate junctions, and the exact one-sided
+comparison conditional on patient. The rule required a positive conditional
+effect and p < 0.05.
+
+The protocol file itself was not retained in the repository, and the SHA-256
+this section originally cited for it was 63 hex characters, so it could not
+have identified any file. Both the digest and the file are gone; the citation
+has therefore been removed rather than corrected. What the protocol fixed is
+restated above from this section's own text.
+
+The flag threshold is **K >= 10**, the union detection count pre-registered in
+section 13. An earlier wording here read "at least 10 eligible DeWitt donors",
+which names `n_eligible` — the denominator, not the count. The two readings are
+not interchangeable: on this query set K >= 10 flags 54 of 151 chains and
+`n_eligible >= 10` flags 75 of 151. The section 13 reading governs and is the
+one every figure below uses.
+
+* Of 151 distinct assay-labelled junctions in the Caushi lung cancer set,
+  31/79 viraFEST-confirmed viral chains and 23/72 MANAFEST-confirmed
+  neoantigen chains were flagged. The corresponding descriptive **exact
+  binomial (Clopper-Pearson)** intervals are 28.44–50.87% and 21.44–43.99%.
+  An earlier wording here called these Wilson intervals; they are not. The
+  Wilson intervals for the same counts are 29.21–50.27% and 22.33–43.39%.
+* Three distinct junctions occurred in more than one patient. The locked
+  tie rule assigned those sequences before lookup. Four of eight patients
+  contributed a conditional comparison. The viral flagged count was
+  1.9493 below its conditional null expectation (one-sided exact p = 0.8667).
+  The contrast did not meet the support rule in this sample.
+* The separate Scheper replay returned 57/119 (47.90%; 95% exact interval
+  38.66–57.25%) at junction-only identity and 43/119 (36.13%) at junction
+  plus V-family identity. The point estimate did not reach the locked 50%
+  coverage floor. The interval includes 50%.
+
+The developer preview remains in force. This evaluation concerns one named
+comparison in a lung cancer sample. Chain publicness is a possible confounder
+and the outcome does not adjudicate a broader specificity claim. A new
+evaluation needs an independent labelled cohort, a named comparison, and
+criteria locked before lookup.
+
+### 24.1 Reproduction, and what it does and does not establish (2026-12-11)
+
+As first written, this section reported figures that no committed code could
+regenerate: there was no measurement script, where every other measurement in
+this document has one. `tools/measure_specificity.R` now exists and states its
+protocol in the file. Re-running it reproduced every figure above exactly:
+31/79 and 23/72, the two intervals, four of eight informative strata, the
+conditional deficit of 1.9493 and the one-sided p of 0.8667.
+
+The conditional figures agreeing is informative rather than incidental. The
+original tie rule for the three cross-patient junctions was not recorded, so
+the script states its own: assign each to the first patient id in sort order.
+Reversing it gives a deficit of 1.4926, so the rule does change the result —
+and the stated rule nevertheless reproduced the original number.
+
+Two limits on what this reproduction settles.
+
+1. **It corroborates the computation, not the locking.** The protocol file is
+   gone, so "fixed before lookup" cannot be checked by anyone, including the
+   author. And `tools/measure_specificity.R` is not a substitute: it was
+   written on 2026-12-11 by an author who had already seen the figures it
+   recomputes, which is the defect section 0f item 3 names when it says a
+   criterion chosen after the number is not a criterion. Neither the original
+   nor the reconstruction is a clean pre-registration of this comparison.
+2. **MEMO revision 0.6 item 1(b) is therefore still unmet**, and nothing here
+   moves it. Satisfying it needs a fresh measurement on an independent
+   labelled cohort with criteria registered before any lookup. The outcome
+   recorded above — no support, with the effect not even in the hypothesised
+   direction — is a failure to support and not evidence that the flag is
+   uninformative: four informative strata and one tumour type cannot carry
+   either conclusion.
+
+Reproduced under R 4.5.3 in the conda environment `TCRprior`, whose
+specification is committed as `environment.yml`. Incidentally, coverage on
+these 151 chains was 75/151 = 49.67%, a third independent set below the 50%
+floor of revision 0.6 item 2; it is not a registered coverage measurement and
+does not replace one.
