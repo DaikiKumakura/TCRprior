@@ -193,7 +193,7 @@ unfinished work.
 | Curated antigen evidence from a local IEDB export | **experimental** | §16, §18 |
 | Valid zeros (`coverage_mode = "complete_observed"`) | **blocked** — implemented and tested, but no cleared data source exists; the immuneACCESS terms grant personal research-only use and reserve all other rights | §19 |
 | `install_reference()` / a published reference artifact | **blocked** — same rights obstacle; the function errors by design | §19 |
-| Specificity of the flag for non-tumour-reactive receptors | **blocked, but no longer for want of data** — Fisher p = 0.657 at power 0.108 on 67 vs 6 chains was uninformative, not negative, and 82 reactive chains per group are needed. An adequate non-circular set has since been retrieved: Caushi et al. 2021 supplies 72 assay-confirmed tumour-reactive and 85 assay-confirmed virus-specific CDR3β chains, giving power 0.78. No acceptance criterion is registered and **no measurement has been run**; the negative class is virus-specific rather than bystanders in general, and influenza-specific receptors are known to be shared between people, which confounds the reading | §12–§14, §23 |
+| Specificity of the flag for non-tumour-reactive receptors | **blocked, but no longer for want of data** — Fisher p = 0.657 at power 0.108 on 67 vs 6 chains was uninformative, not negative, and 82 reactive chains per group are needed. An adequate non-circular set has since been retrieved: Caushi et al. 2021 supplies 72 assay-confirmed tumour-reactive and 85 assay-confirmed virus-specific CDR3β chains, giving power 0.78. A measurement **has** since been run on that set and found **no support**: stratified by patient, the viral flagged count fell 1.9493 below its conditional null expectation (one-sided exact p = 0.8667), so the effect was not even in the hypothesised direction. It reproduces exactly via `tools/measure_specificity.R`, but it is **not** a clean pre-registration — the original protocol file was not retained and the script postdates the figures it recomputes — so it does not discharge the requirement. Four informative strata and one tumour type cannot support the converse either. The negative class is virus-specific rather than bystanders in general, and influenza-specific receptors are known to be shared between people, which confounds the reading | §12–§14, §23, §24 |
 | Coverage adequacy on independent input | **measured, floor not met** — 47.90% against a 50% floor fixed before the run | §20 |
 | Comparison against existing tools | **partly done** — both registries searched (25,921 CRAN + 2,540 Bioconductor packages); three near neighbours read. `immunarch` already computes per-stratum publicness and annotates against external databases, so the earlier novelty claim was withdrawn; 26 further candidates were judged only by title, and Python tools are outside both registries | §22 |
 | User task validation with intended researchers | deferred — not started | §8 item 6 |
@@ -202,7 +202,7 @@ unfinished work.
 
 Every figure in this README and in `docs/feasibility.md` that can be
 recomputed from the local artifacts is checked against them by
-`Rscript tools/audit_claims.R`: 37 claims, 0 disagreements. It reports what it
+`Rscript tools/audit_claims.R`: 54 claims, 0 disagreements. It reports what it
 cannot reach — wall-clock timings, remote archive sizes, and quoted licence
 text (§21).
 
@@ -235,6 +235,16 @@ Quantities rather than statuses, all reproducible from `docs/feasibility.md`:
   K >= 10 flag fired on 36%; on the 6 reactive chains, on 17%. Fisher two-sided
   p = 0.657 at power 0.108 — uninformative, not negative; 82 chains per group
   would be needed to detect that gap (`tools/specificity_power.R`)
+- on the larger Caushi et al. 2021 set (151 distinct assay-labelled chains,
+  lung cancer), the K >= 10 flag fired on 31 of 79 virus-specific chains
+  (39.24%, exact 95% CI 28.44-50.87%) and 23 of 72 neoantigen-specific chains
+  (31.94%, 21.44-43.99%). Stratified by patient, which is the comparison that
+  counts because flag rate and label mix both vary by patient, the viral count
+  fell 1.9493 below its conditional null expectation, one-sided exact
+  p = 0.8667, on four informative strata of eight patients
+  (`tools/measure_specificity.R`)
+- coverage on those same 151 chains was 75/151 = 49.67%, a third independent
+  set below the 50% floor; it is not a registered coverage measurement
 - the reference builds in 840 s and answers 3,272 candidates in 45 s on a
   laptop; peak build memory is set by the chunk size, not by the 11M rows
 

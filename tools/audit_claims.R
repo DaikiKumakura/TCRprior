@@ -213,12 +213,95 @@ if (file.exists(cau_path)) {
                          sig.level = 0.05)$power
   check("caushi: power, unique sequences", pwu, "0.768",
         render = sprintf("%.3f", pwu))
+
+  # §24: the measurement's own figures. Recomputed here INDEPENDENTLY of
+  # tools/measure_specificity.R rather than by sourcing it, because an audit
+  # that re-runs the script it is auditing only proves the script is
+  # deterministic. Two separate derivations must agree with the documents.
+  cau$junction_aa <- toupper(trimws(cau$junction_aa))
+  u <- cau[order(cau$junction_aa, cau$patient), ]
+  u <- u[!duplicated(u$junction_aa), ]
+  # The reference was closed above, after the coverage checks; reopen it for
+  # this block rather than moving the close, so the earlier checks keep the
+  # connection lifetime they were written against.
+  ref2 <- load_reference(ref_dir)
+  on.exit(close_reference(ref2), add = TRUE)
+  sp <- assess_tcr(validate_tcr(data.frame(
+    junction_aa = u$junction_aa, chain = "TRB", stringsAsFactors = FALSE)),
+    ref2, cohorts = ref2$cohorts$cohort_id[[1]],
+    identity = "junction")$summary
+  sp <- sp[match(u$junction_aa, sp$junction_aa), ]
+  fl <- sp$population_status == "observed" &
+    !is.na(sp$n_detected) & sp$n_detected >= 10L
+  vi <- u$label == "non_reactive"
+
+  check("caushi: viral flagged", sum(fl & vi), "31")
+  check("caushi: neoantigen flagged", sum(fl & !vi), "23")
+  civ <- clopper_pearson(sum(fl & vi), sum(vi), conf_level = 0.95)
+  cin <- clopper_pearson(sum(fl & !vi), sum(!vi), conf_level = 0.95)
+  # Both intervals appear only as ranges, so the range string is the literal.
+  # feasibility.md writes them with an en dash and README with a hyphen; each
+  # document is checked as it is actually written, because the point of the
+  # check is that the published string is right.
+  rng <- function(ci, sep) sprintf("%.2f%s%.2f%%", 100 * ci[[1]], sep,
+                                   100 * ci[[2]])
+  check("caushi: viral interval (feas)", civ, "28.44–50.87%",
+        render = rng(civ, "–"))
+  check("caushi: viral interval (README)", civ, "28.44-50.87%",
+        doc = "readme", render = rng(civ, "-"))
+  check("caushi: neoantigen interval (feas)", cin, "21.44–43.99%",
+        render = rng(cin, "–"))
+  check("caushi: neoantigen interval (README)", cin, "21.44-43.99%",
+        doc = "readme", render = rng(cin, "-"))
+  check("caushi: coverage on the 151", sum(sp$population_status == "observed"),
+        "75")
+
+  # The stratified comparison. Only patients contributing both labels carry
+  # conditional information; the exact null distribution is the convolution of
+  # the per-stratum hypergeometrics.
+  obs <- 0L; expd <- 0; dist <- c(1); off <- 0L
+  for (p in sort(unique(u$patient))) {
+    k <- u$patient == p
+    m <- sum(vi[k]); n2 <- sum(!vi[k]); kk <- sum(fl[k])
+    if (m > 0L && n2 > 0L && kk > 0L && kk < sum(k)) {
+      obs <- obs + sum(fl[k] & vi[k])
+      expd <- expd + kk * m / (m + n2)
+      lo <- max(0L, kk - n2); hi <- min(kk, m)
+      pr <- stats::dhyper(lo:hi, m, n2, kk)
+      nd <- numeric(length(dist) + length(pr) - 1L)
+      for (i in seq_along(dist)) {
+        ix <- i + seq_along(pr) - 1L
+        nd[ix] <- nd[ix] + dist[[i]] * pr
+      }
+      dist <- nd; off <- off + lo
+    }
+  }
+  dist <- dist / sum(dist)
+  vals <- off + seq_along(dist) - 1L
+  check("caushi: conditional deficit", expd - obs, "1.9493",
+        render = sprintf("%.4f", expd - obs))
+  check("caushi: conditional one-sided p", sum(dist[vals >= obs]), "0.8667",
+        render = sprintf("%.4f", sum(dist[vals >= obs])))
 } else {
   message("Caushi label set absent at ", cau_path,
           "; section 23's counts not audited")
 }
 
 # ------------------------------------------------------------------ report
+# The audit's own total is a documented number too, and it is the one number
+# this script never checked: README said 37 while the audit was at 44. Count
+# this check itself, so the figure in the document is the figure a reader gets.
+# The literal below is hand-written on purpose. Deriving it from the count
+# would make the check vacuous: `agrees` would hold by construction and only
+# `in_doc` would remain, which a bare "54" anywhere in README would satisfy.
+# Adding or removing a check therefore means editing this literal and README
+# together, which is the discipline, not an inconvenience.
+{
+  n_tot <- length(results) + 1L
+  check("audit: total claims (README)", n_tot, "54 claims",
+        doc = "readme", render = sprintf("%d claims", n_tot))
+}
+
 out <- do.call(rbind, results)
 print(out, row.names = FALSE)
 bad <- out[out$verdict != "ok", , drop = FALSE]

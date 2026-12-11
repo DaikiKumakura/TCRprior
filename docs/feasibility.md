@@ -1018,6 +1018,13 @@ errors into text that was right:
 
 After those fixes: **37 claims, 0 disagreements.**
 
+That count is the record of this run and is left as it stands. The audit has
+grown since: it covers **54 claims** as of 2026-12-11, the additions being
+§24's measurement figures. README's copy of the count had meanwhile drifted —
+it still said 37 when the audit was already at 44, which is the same
+transcription failure mode this script was written to catch, in the one number
+the script did not check. It now checks its own total against README.
+
 This establishes that every figure recomputable from the local artifacts agrees
 with them. It does not establish that all 422 distinct numbers in these
 documents are correct, and the script names what it cannot reach: wall-clock
