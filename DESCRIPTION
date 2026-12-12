@@ -1,8 +1,10 @@
 Package: TCRprior
 Title: Deprioritization Screening of TCR Candidates Against Population References
 Version: 0.1.0.9000
-Authors@R: person("TCRprior", "authors", role = c("aut", "cre"),
-    email = "tcrprior@example.invalid")
+Authors@R: person("Daiki", "Kumakura", role = c("aut", "cre"),
+    email = "55353329+DaikiKumakura@users.noreply.github.com")
+URL: https://github.com/DaikiKumakura/TCRprior
+BugReports: https://github.com/DaikiKumakura/TCRprior/issues
 Description: Screens candidate T-cell receptor beta chains against a
     donor-level healthy-population reference and reports how many reference
     donors the exact chain was detected in, with an explicit denominator and

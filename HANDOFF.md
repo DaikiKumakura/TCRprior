@@ -35,12 +35,13 @@ Checking the package on current R (4.6.x) is **open and unaddressed**.
 * Test suite: 0 failures.
 * `tools/audit_claims.R`: 54 claims, 0 disagreements.
 * Pre-publication content audit: 76 tracked files, 621 KB; `refdata/` is
-  untracked, so the rights-restricted DeWitt and Caushi data stay local; no
+  untracked, so the DeWitt and Caushi data stay local (see the rights note under
+  "Open, not blocking"); no
   personal name, address or local absolute path appears in any tracked file.
 
 ## Decisions taken, with the reasons
 
-1. **The maintainer email stays `tcrprior@example.invalid`.** Deliberate, not
+1. **WITHDRAWN 2026-12-11 (see "Publication plan").** ~~The maintainer email stays `tcrprior@example.invalid`.~~ Deliberate, not
    an oversight. R rejects a maintainer with no email (verified:
    "Authors@R field gives no person with maintainer role, valid email address
    and non-empty name"), so some address must be present. `.invalid` is the
@@ -84,3 +85,88 @@ After editing `DESCRIPTION` or `LICENSE`, re-run the audit and the check in
 the environment. `tools/audit_claims.R` holds a hand-written literal for its
 own total claim count; adding or removing a check means editing that literal
 and `README.md` together. That is deliberate — see the comment at the call.
+
+## Publication plan agreed 2026-12-11 (supersedes "Remaining work" above where they conflict)
+
+Agreed with the owner in a grill session. Next agent: Claude Code.
+
+Decisions:
+
+* **Purpose: a research record, not a tool offered for use.** Developer
+  preview and the negative results (one-sided p = 0.8667, coverage 47.9%)
+  stay stated as they are. Decision 4 above is unchanged.
+* **Reproducibility by procedure, data not redistributed.** A third party
+  fetches each source themselves and rebuilds the reference with the
+  published scripts (`data-raw/`, `tools/`). `refdata/` stays untracked.
+* **Acceptance criterion for a reproduction:** record the SHA-256 of every
+  input file; a verification script first checks the inputs match, then that
+  the `tools/audit_claims.R` claims (54) agree exactly. Without the input
+  check, a mismatch cannot be attributed to data version vs code.
+* **Archive: public GitHub repository, tagged release, Zenodo DOI** (the
+  bayespk flow). The DOI is irreversible: mint it only after the verification
+  above passes and metadata is final.
+* **Author: `person("Daiki", "Kumakura", role = c("aut", "cre"), email =
+  "55353329+DaikiKumakura@users.noreply.github.com")`**, matching bayespk,
+  bulkdeconv, ENGINE, geneticValidity and miRSpec. **Decision 1 above is
+  withdrawn**: consistency with the owner's five other packages was preferred;
+  the "looks deliverable" concern is answered by `BugReports`.
+  `URL: https://github.com/DaikiKumakura/TCRprior`,
+  `BugReports: https://github.com/DaikiKumakura/TCRprior/issues`.
+  `LICENSE` copyright holder: Daiki Kumakura.
+
+Open, not blocking:
+
+* ~~Docs conflict on DeWitt rights~~ — resolved 2026-12-11. Only this file used
+  the loose phrase "rights-restricted"; README, MEMO and `docs/feasibility.md`
+  were already consistent. The facts: Zenodo 1248193 is labelled CC BY 4.0 (the
+  build manifest records `redistribution = "allowed with attribution"`), but
+  the archive is derived from the Emerson et al. repertoires on immuneACCESS,
+  whose terms reserve all other rights (MEMO rev 0.5, feasibility §19). The
+  project's binding position is therefore not to publish any index built from
+  it, and whether the CC BY label cleared the upstream terms is **unresolved**.
+  `refdata/` stays untracked for that reason, not because the label is wrong.
+  Caushi is an open-access supplement kept as a local working copy only;
+  IEDB names no licence.
+* `LICENSE` YEAR 2026 not yet confirmed. R 4.6.x check still out of scope.
+
+Next actions:
+
+1. Edit `DESCRIPTION`, `LICENSE`; mark Decision 1 withdrawn.
+2. Record input SHA-256s and add the verification script (update the
+   audit's claim-count literal and README together if checks change).
+3. Re-run `tools/audit_claims.R` and `R CMD check --as-cran` in the conda
+   env. Expected: 0 disagreements; only CRAN-incoming NOTEs.
+4. Create the GitHub repo, push, tag, Zenodo DOI — **ask the owner for
+   explicit approval immediately before each**; they are outward-facing.
+
+## Done 2026-12-11 (Claude Code, Next actions 1-3)
+
+* `DESCRIPTION`: author `Daiki Kumakura` (aut, cre, GitHub noreply address),
+  `URL` and `BugReports` added. `LICENSE`: copyright holder `Daiki Kumakura`;
+  `YEAR: 2026` still unconfirmed.
+* `tools/input_hashes.tsv` (30 files, roles source / extracted / derived /
+  snapshot) and `tools/verify_reproduction.R` added; README documents them. The
+  audit is unchanged, so its 54-claim literal and README still agree.
+  Verification run: all 30 files match; the two build manifests' recorded
+  `sqlite_sha256` agree with the stores; `audit_claims.R` gives 54 claims,
+  0 disagreements.
+* Caveats. (a) That run used R 4.5.3 from conda-forge on **Linux** (micromamba),
+  not the Windows miniforge env; the numbers are identical, but the recorded
+  Windows run remains the primary one. (b) The Springer supplement URLs for
+  Scheper, Oliveira and TRTpred were not recorded in the repository and could
+  not be re-fetched from the Linux session (proxy 403); the table says so in its
+  `origin` column. Only Caushi, DeWitt and IEDB have exact URLs. (c) The
+  `derived` hashes are expected to reproduce on a rebuild but no rebuild has been
+  run to confirm.
+* `R CMD check --as-cran` (same Linux env, `--no-manual`, remote URL checks off,
+  `_R_CHECK_FORCE_SUGGESTS_=false` because the env has no ggplot2/knitr/
+  rmarkdown): tests, examples, Rd and HTML manual OK; 2 NOTEs — CRAN incoming
+  (four-component version, maintainer line) and "unable to verify current
+  time" (sandbox clock). With the URL check on, `DESCRIPTION`'s `URL` is
+  flagged until the GitHub repository exists, so re-check after creating it.
+  The PDF manual could not be built here (no `inconsolata.sty`): a TeX font gap
+  in the sandbox, not a package fault; the earlier Windows run covered it.
+  R 4.6.x is still unchecked.
+* Nothing has been committed. Still to do: GitHub repository, push, tag, Zenodo
+  DOI — each needs the owner's explicit approval immediately before.
+

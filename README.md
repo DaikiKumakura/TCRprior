@@ -206,6 +206,17 @@ recomputed from the local artifacts is checked against them by
 cannot reach — wall-clock timings, remote archive sizes, and quoted licence
 text (§21).
 
+**Reproducing it.** No data is redistributed here; you fetch each source
+yourself and rebuild with `data-raw/` and `tools/`. `tools/input_hashes.tsv`
+records the SHA-256 of every input file and of the intermediate files built
+from them. `Rscript tools/verify_reproduction.R` first checks that your files
+are those bytes — so a later disagreement can be attributed to code rather than
+to a different data snapshot — and only then runs the audit. After fetching and
+before building, `--inputs-only` confirms you hold the same sources. The two
+SQLite stores embed their build time, so their hashes are reported but are not
+a pass/fail criterion; the audited claims are. Open the stores from a local
+disk: SQLite can fail on some network or virtual-machine mounts.
+
 **Leaving developer preview requires both** the coverage floor to be met on an
 independent set **and** specificity to be established. Neither alone suffices,
 and no coverage figure can discharge the second (MEMO rev 0.6).

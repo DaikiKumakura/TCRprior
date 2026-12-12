@@ -1,0 +1,37 @@
+# SHA-256 of every file the audit and the scripts read, relative to refdata/.
+# role: source = bytes as obtained upstream; extracted = unpacked from a source;
+#       derived = built by a script here (expected byte-identical; a rebuild has not yet been run to confirm); snapshot = built store that embeds a
+#       build timestamp, so a rebuild legitimately changes its hash (informational only).
+# required: yes = a rebuild or the audit reads it; no = recorded for completeness only (a third party may skip it).
+# Recorded 2026-12-11 on the machine that produced every figure in the documents.
+path	role	required	sha256	bytes	origin
+caushi/41586_2021_3752_MOESM8_ESM.xlsx	source	yes	f296cedccc808836151023ae0879d93cb8f4b6263ae5bc0d45308282e3080134	203814	https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-021-03752-4/MediaObjects/41586_2021_3752_MOESM8_ESM.xlsx
+dewitt_zenodo_1248193/pubtcrs_data_v1.tgz	source	yes	ebc0722d9bbc1194bd6034b947c483fb7ae642fa998d3fb77ce6be762b5cc2aa	348790484	https://zenodo.org/records/1248193/files/pubtcrs_data_v1.tgz (DOI 10.5281/zenodo.1248193; upstream MD5 bce34deb5b6260f3d2ed5b228c16e8e6, matches)
+iedb_receptor/receptor_full_v3.zip	source	yes	76034e58702c7b834e92c4cf061552fa35cc4a41dce138ce2154fa88acbe6c9b	10674462	https://www.iedb.org/downloader.php?file_name=doc/receptor_full_v3.zip (IEDB export; unversioned URL, hash pins the snapshot used)
+oliveira/41586_2021_3704_MOESM3_ESM.xlsx	source	no	7a55919d47529f51c66c929aa3aed5119bd148378c8fb76c8626652da2ec7690	955859	Oliveira et al. Nature 2021 Supplementary MOESM3, static-content.springer.com (exact URL not recorded; docs/feasibility.md 23.3; not read by any script)
+scheper/m1.pdf	source	no	6122760dcefdb35f46afbbc38814136d45fe5e861f0f8affaee101187bc1a3f7	20660113	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 1, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); not read by any script
+scheper/m2.pdf	source	no	5fd4a7af7e143034fc47c2e8886acd701fb5f5532da047cd0ecbfb20b5db1c5f	89762	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 2, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); not read by any script
+scheper/m3.xlsx	source	no	bce0a69c6a62297bbcf42214a3f19791257e23e73ad0892beca96722b83ea72a	11701	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 3, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); not read by any script
+scheper/m4.xlsx	source	no	b8fcf794071383a3934cf7316e4721b80cf2b96cdb6791efd3511a0cba385483	164943	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 4, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); not read by any script
+scheper/m5.xlsx	source	no	3fcb4237ec27906b38e7fefc98a588170898e03f967bed2a0429e4bbcded2bf0	137259	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 5, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); not read by any script
+scheper/m6.xlsx	source	yes	2b71e316406179a520af6f9743c95e98982dc31e5b9c9f99173e41f75468d102	1251876	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 6, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); m6 is the file tools/build_scheper_labels.py reads
+scheper/m7.xlsx	source	no	f094f6b53299b0f75b0f0950bf0599437d2280f3cb1ff4b525d6997c40609622	10492	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 7, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); not read by any script
+scheper/m8.xlsx	source	no	ab37a56880a22da5e3ce9e488a2414ea2402a940100fbe6477cc00c3dc87724e	21119	Scheper et al. Nat Med 2019 (doi 10.1038/s41591-018-0266-5) supplementary file 8, static-content.springer.com (exact URL not recorded; docs/feasibility.md 12); not read by any script
+trtpred/s3.xlsx	source	no	94693ee74bb57913e05ed1473a7ac38f916ed75ce6d22c256b1b4ff3eda546e1	21962	TRTpred, doi 10.1038/s41587-024-02232-0 supplementary table (static-content.springer.com; exact URL not recorded; docs/feasibility.md 12; not read by any script)
+trtpred/s5.xlsx	source	no	1af72c19a13a62d22e7dcd7b71ba72eeea83e2717fc02f106f5857bf84e5deff	12893	as trtpred/s3.xlsx
+trtpred/s9.xlsx	source	no	4c6b19e4fc3a0049d150108663c69f02e5602bd29133a900159bb05676388a14	4294277	as trtpred/s3.xlsx
+dewitt_zenodo_1248193/extracted/pubtcrs_data/CMV_features.txt	extracted	yes	b1a2e70a09e0c8d80757838c1c9c3b49120c73fc64204bd691e38922d97e8ea2	2528	tar -xzf of pubtcrs_data_v1.tgz (sanitize ":" in member names on Windows)
+dewitt_zenodo_1248193/extracted/pubtcrs_data/HLA_associated_TCRs.tsv	extracted	no	1f5d7ff0d1669d43570a68c83e329612031500683f13378bc09ef2fa660c6018	809475	as above
+dewitt_zenodo_1248193/extracted/pubtcrs_data/HLA_features.txt	extracted	yes	0d1401dae95815cdf2193fccecbd1f47fef234a5b08fc58904e4594db5010159	415999	as above
+dewitt_zenodo_1248193/extracted/pubtcrs_data/HLA_v2_features.txt	extracted	no	db0eb725aa6e41aee5fa37bab5fa35486c1f603f2f53c159590323e742acfc05	491195	as above
+dewitt_zenodo_1248193/extracted/pubtcrs_data/README.txt	extracted	no	820b9729bd093fc0d1bef7612737754b290ab54164921b4a5a95667532a78926	3175	as above
+dewitt_zenodo_1248193/extracted/pubtcrs_data/pubtcrs_info.tsv	extracted	no	bce07099c3e67c7217093550eec5e2e7500a5ea388755b13fb8c2681639ab9d2	654857514	as above
+dewitt_zenodo_1248193/extracted/pubtcrs_data/pubtcrs_matrix.txt	extracted	yes	a94c22582eec317f3c79f1400d19fc1d43b0349e4f1ad4abc5744817b4c7f3b3	850206929	as above
+dewitt_zenodo_1248193/extracted/pubtcrs_data/run_correlations_example.bash	extracted	no	1de0aede9ad3a521a584d4701c457ba456148a19f618afe6b0de2a71153698c2	378	as above
+iedb_receptor/tcr_full_v3.csv	extracted	yes	7e9a79bf53e101a913ebb02d4b5b83db9d1198d26dc4809aac2e390636362e12	169267837	unzip of receptor_full_v3.zip
+caushi/caushi_labels.tsv	derived	yes	8e75d67df4839ca4b3a7443c49a2dead43aad16e20ab0877ac751c7686a812da	9781	python -I tools/fetch_caushi_labels.py refdata/caushi
+coverage_hits.tsv	derived	no	a728cd1f2bb5bcca32d8b55fb007f4f2050aa8cbb7a9d705d0a164a7c6706843	135954	python -I tools/measure_coverage.py (docs/feasibility.md section 10); not read by the audit
+query_cancer_trb.tsv	derived	yes	587c2949a41362508d399810670fc5bdde472976b4e5f24b0ff21fd514d9234e	384518	python -I tools/build_query_set.py iedb_receptor/tcr_full_v3.csv refdata/query_cancer_trb.tsv
+scheper_labels.tsv	derived	yes	2e201b9499a8d338f2c1a7978864370dceaf378d4223d4421125a4eea8a73029	8062	python -I tools/build_scheper_labels.py <scheper/m6.xlsx> refdata/scheper_labels.tsv
+dewitt_reference/reference.sqlite	snapshot	no	9c70a3882b7b2700d53b2fd6efaa5e2e1ed5d932de6bc94bddfb24f353a15113	1851682816	Rscript data-raw/ingest_dewitt.R; embeds built_utc, so a rebuild changes the hash
+iedb_curated/curated.sqlite	snapshot	no	1fa4d4ffd3e64b4b67678c986b9641a3d1713e018dc55757c90f451a87e1fc97	44720128	Rscript data-raw/ingest_iedb.R; embeds built_utc, so a rebuild changes the hash
