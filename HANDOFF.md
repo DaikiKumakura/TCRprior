@@ -187,3 +187,13 @@ env's `Rscript`/`R` were called directly with the env's `bin`, `Library\bin`,
 * Still to do: GitHub repository, push, tag, Zenodo DOI — each needs the
   owner's explicit approval immediately before. `LICENSE` YEAR and R 4.6.x
   remain open.
+
+## Release prep 2026-12-12
+
+GitHub repository created and pushed by the owner (public, `main`). Owner
+confirmed `LICENSE` YEAR 2026 and release version **0.1.0** (DESCRIPTION
+updated; older docs keep `0.1.0.9000` as historical records). Re-verified on
+Windows: `verify_reproduction.R` REPRODUCED; `R CMD check --as-cran` on
+`TCRprior_0.1.0.tar.gz`: 1 NOTE (new submission, maintainer), no URL complaint
+now that the repository exists. Remaining: tag `v0.1.0`, GitHub release,
+Zenodo DOI — each with the owner's approval immediately before.

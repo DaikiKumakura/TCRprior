@@ -1,6 +1,6 @@
 Package: TCRprior
 Title: Deprioritization Screening of TCR Candidates Against Population References
-Version: 0.1.0.9000
+Version: 0.1.0
 Authors@R: person("Daiki", "Kumakura", role = c("aut", "cre"),
     email = "55353329+DaikiKumakura@users.noreply.github.com")
 URL: https://github.com/DaikiKumakura/TCRprior
