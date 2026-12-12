@@ -170,3 +170,20 @@ Next actions:
 * Nothing has been committed. Still to do: GitHub repository, push, tag, Zenodo
   DOI — each needs the owner's explicit approval immediately before.
 
+
+## Windows re-run 2026-12-12 (Claude Code)
+
+Closes caveat (a) above. Windows miniforge env `TCRprior`, R 4.5.3. `conda run`
+crashed inside conda itself (plugin error, unrelated to the package), so the
+env's `Rscript`/`R` were called directly with the env's `bin`, `Library\bin`,
+`Lib\R\bin\x64` on `PATH` (`bin` holds `tidy.exe`).
+
+* `tools/verify_reproduction.R`: inputs match; 54 claims, 0 disagreements;
+  "REPRODUCED".
+* `R CMD build` + `R CMD check --as-cran` (PDF and HTML manual included):
+  **Status: 1 NOTE** — CRAN incoming (new submission, maintainer, four-component
+  version). No URL complaint was reported for `DESCRIPTION`'s `URL`; still
+  re-check once the GitHub repository exists.
+* Still to do: GitHub repository, push, tag, Zenodo DOI — each needs the
+  owner's explicit approval immediately before. `LICENSE` YEAR and R 4.6.x
+  remain open.
