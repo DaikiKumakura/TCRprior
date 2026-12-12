@@ -8,3 +8,4 @@
 ^\.Rproj\.user$
 ^environment\.yml$
 ^HANDOFF\.md$
+^\.zenodo\.json$

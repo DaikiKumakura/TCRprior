@@ -204,6 +204,7 @@ Tag `v0.1.0` (commit `f2c3871`), GitHub release
 https://github.com/DaikiKumakura/TCRprior/releases/tag/v0.1.0, Zenodo record
 https://zenodo.org/records/25116523 — version DOI 10.5281/zenodo.25116523,
 concept DOI 10.5281/zenodo.25116522. README gained a Citation section.
-Zenodo filled the record's licence with its default **CC BY 4.0**, which does
-not match the package's MIT licence; fix in the record's metadata (editing does
-not change the DOI) and add a `.zenodo.json` before any later release.
+Zenodo filled the record's licence with its default CC BY 4.0; corrected to
+**MIT** by editing the record's metadata the same day (DOI unchanged, API shows
+`mit-license`). `.zenodo.json` (title, software, MIT, creator) now fixes this
+for later releases; it is in `.Rbuildignore`. Remaining open: R 4.6.x check.
