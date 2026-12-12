@@ -197,3 +197,13 @@ Windows: `verify_reproduction.R` REPRODUCED; `R CMD check --as-cran` on
 `TCRprior_0.1.0.tar.gz`: 1 NOTE (new submission, maintainer), no URL complaint
 now that the repository exists. Remaining: tag `v0.1.0`, GitHub release,
 Zenodo DOI — each with the owner's approval immediately before.
+
+## Released 2026-12-12
+
+Tag `v0.1.0` (commit `f2c3871`), GitHub release
+https://github.com/DaikiKumakura/TCRprior/releases/tag/v0.1.0, Zenodo record
+https://zenodo.org/records/25116523 — version DOI 10.5281/zenodo.25116523,
+concept DOI 10.5281/zenodo.25116522. README gained a Citation section.
+Zenodo filled the record's licence with its default **CC BY 4.0**, which does
+not match the package's MIT licence; fix in the record's metadata (editing does
+not change the DOI) and add a `.zenodo.json` before any later release.

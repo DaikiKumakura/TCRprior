@@ -264,3 +264,9 @@ specificity row above stops saying `blocked`.
 
 Research use only. Commonness is not proof of irrelevance, and rarity is not
 proof of specificity.
+
+## Citation
+
+Kumakura D. *TCRprior 0.1.0* (2026). Zenodo.
+<https://doi.org/10.5281/zenodo.25116523> (this version);
+<https://doi.org/10.5281/zenodo.25116522> (all versions).
